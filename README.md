@@ -1,6 +1,6 @@
 # QA Playwright Portfolio
 
-Production-ready SaaS dashboard with comprehensive Playwright test suite (172 tests).
+Playwright test suite for a demo SaaS dashboard (React + TypeScript) built for this repo: 59 tests, run on 3 browser projects (Chromium, Firefox, Mobile Safari / WebKit) = 177 test runs.
 
 ## Screenshots
 
@@ -33,11 +33,20 @@ Production-ready SaaS dashboard with comprehensive Playwright test suite (172 te
 - Toast notifications
 - Responsive sidebar (collapsible on desktop, overlay on mobile)
 
-**Test Suite** (`/tests`) - 172 tests
-- E2E tests for user flows
-- Form validation tests
-- Accessibility tests (WCAG 2.1 AA)
-- Responsive design tests
+**Test Suite** (`/tests`) - 59 tests × 3 browser projects
+
+| File | Tests |
+|------|-------|
+| `e2e/auth.spec.ts` | 5 |
+| `e2e/dashboard.spec.ts` | 7 |
+| `e2e/modal.spec.ts` | 6 |
+| `e2e/theme.spec.ts` | 6 |
+| `e2e/toast.spec.ts` | 6 |
+| `e2e/responsive.spec.ts` | 13 |
+| `forms/login-validation.spec.ts` | 6 |
+| `accessibility/a11y.spec.ts` | 10 |
+
+Last local run: Chromium project, 59/59 passed.
 
 ## Quick Start
 
@@ -68,8 +77,7 @@ npm test
 │   │   └── responsive.spec.ts
 │   │
 │   ├── forms/
-│   │   ├── login-validation.spec.ts
-│   │   └── settings-validation.spec.ts
+│   │   └── login-validation.spec.ts
 │   │
 │   └── accessibility/
 │       └── a11y.spec.ts
@@ -96,15 +104,14 @@ npm test
 - Responsive navigation (mobile/desktop)
 - Data table interactions
 
-### Form Tests
-- Required field validation
-- Email/password format
-- Error messages
-- Loading states
-- Success feedback
+### Form Tests (login)
+- Required fields
+- Email format and password length
+- Error messages cleared on input
+- Loading state during submission
 
 ### Accessibility Tests
-- axe-core WCAG 2.1 AA compliance
+- axe-core scans (WCAG 2.0/2.1 A and AA tags) on login, dashboard and settings, failing on serious or critical violations
 - Keyboard navigation
 - Screen reader support (ARIA, labels)
 - Focus management
@@ -113,10 +120,13 @@ npm test
 
 - **App**: Vite, React 19, TypeScript, Tailwind CSS 4
 - **Tests**: Playwright, axe-core
-- **CI**: GitHub Actions (Chrome, Firefox, Mobile Safari)
+- **CI**: example GitHub Actions workflow in `.github/workflows/playwright.yml`
 
-## Author
+## License
 
-**Ana Flavia Roca Rojas** - Senior QA Engineer
+MIT, see [LICENSE](LICENSE).
 
-[LinkedIn](https://linkedin.com/in/ana-flavia-roca-rojas/)
+---
+
+**Ana Flavia Roca Rojas** — SDET · AI & Data Quality
+[github.com/anafrr-06](https://github.com/anafrr-06)
